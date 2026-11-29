@@ -78,28 +78,48 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm run test
 
-  # The deploy builds this Dockerfile, so build it here first. Otherwise an
-  # auto-merged base image update could break the build and only show up as
-  # a failed deploy on main. Built from the repo root, like Railway does, so
-  # it can see the workspace lockfile. Built, never pushed, with no cache
+  # The deploy builds these Dockerfiles, so build them here first. Otherwise
+  # an auto-merged base image update could break a build and only show up as
+  # a failed deploy on main. The docker job finds every apps/<app>/Dockerfile,
+  # so a new app gets built without editing this file
   docker:
-    name: 🐳 Docker (${{ matrix.image }})
+    name: 🐳 Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      apps: ${{ steps.find.outputs.apps }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Find Dockerfiles
+        id: find
+        run: |
+          apps=$(find apps -mindepth 2 -maxdepth 2 -name Dockerfile \
+            | cut -d/ -f2 | sort | jq -Rnc '[inputs]')
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
+  # One build per app found above. Built from the repo root, like Railway
+  # does, so it can see the workspace lockfile. Built, never pushed, with no
+  # cache. Skipped if no app has a Dockerfile, as an empty matrix is an error
+  docker-build:
+    name: 🐳 Docker build (${{ matrix.app }})
+    needs: docker
+    if: ${{ needs.docker.outputs.apps != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - image: web
-            dockerfile: apps/web/Dockerfile
+        app: ${{ fromJSON(needs.docker.outputs.apps) }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build image
-        run: docker build --file "$DOCKERFILE" .
+        run: docker build --file "apps/$APP/Dockerfile" .
         env:
-          DOCKERFILE: ${{ matrix.dockerfile }}
+          APP: ${{ matrix.app }}
 
   # The Gate check: the only required status check in protect-main. It runs
   # even when a job before it failed (a skipped required check counts as
@@ -111,6 +131,7 @@ jobs:
     needs:
       - node
       - docker
+      - docker-build
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
