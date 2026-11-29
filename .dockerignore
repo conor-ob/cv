@@ -43,4 +43,5 @@ dist
 .dockerignore
 **/Dockerfile
 **/*.md
+# ...except the CV content, which is Markdown the build reads
 !apps/web/src/content/**/*.md
