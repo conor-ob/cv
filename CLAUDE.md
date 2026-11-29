@@ -16,11 +16,11 @@ Single-context: one root `GLOSSARY.md` plus `docs/adr/`. See `docs/agents/domain
 
 Run from the repo root. The toolchain is Vite+ (`vp`); see `docs/adr/0001-vite-plus-toolchain.md`.
 
-- `pnpm vp check`: format, lint and type-aware lint, read-only. Run before committing.
+- `pnpm vp check`: format check, lint with type-aware rules and a typecheck of the TS files, read-only. Run before committing.
 - `pnpm format`: apply Oxfmt formatting, including `.astro` files and Tailwind class order.
 - `pnpm lint`: Oxlint plus sherif.
 - `pnpm typecheck`: `astro check` for the site.
 - `pnpm build`: build the site to `apps/web/dist/`.
 - `pnpm test`: Vitest.
 
-CI runs each of these as its own step, plus `.github/scripts/check-single-vite-plus-core.sh`. There is no aggregate `check` script.
+CI runs `.github/scripts/check-single-vite-plus-core.sh`, `pnpm vp check`, `pnpm sherif`, `pnpm typecheck`, `pnpm build` and `pnpm test`, each as its own step. There is no aggregate `check` script.

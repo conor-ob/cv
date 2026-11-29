@@ -19,7 +19,7 @@ The root holds only repo-wide config: the workspace manifest and its pnpm catalo
 
 Requires Node 26+ (see `.nvmrc`) and pnpm (version pinned via `devEngines.packageManager`: pnpm switches to it itself, or run `corepack enable` once).
 
-Run these from the repo root. Site scripts are delegated to `@cv/web` (`pnpm --filter @cv/web <script>`); the rest run Vite+ (`vp`) across the whole repo: Oxlint for lint, Oxfmt for format and Vitest for tests.
+Run these from the repo root. Site scripts are delegated to `@cv/web` (`pnpm --filter @cv/web <script>`); the rest run Vite+ (`vp`) across the whole repo: Oxlint for lint, Oxfmt for format and Vitest for tests, with [sherif](https://github.com/QuiiBz/sherif) checking the workspace manifests.
 
 | Command             | Action                                                         |
 | :------------------ | :------------------------------------------------------------- |
@@ -27,7 +27,7 @@ Run these from the repo root. Site scripts are delegated to `@cv/web` (`pnpm --f
 | `pnpm dev`          | Start the dev server at `localhost:4321`                       |
 | `pnpm build`        | Build the site to `apps/web/dist/`                             |
 | `pnpm preview`      | Preview the production build locally                           |
-| `pnpm vp check`     | Check formatting, lint and type-aware lint rules, as CI does   |
+| `pnpm vp check`     | Check formatting, lint (type-aware) and TS types, as CI does   |
 | `pnpm lint`         | Lint with Oxlint and check the workspace manifests with sherif |
 | `pnpm format`       | Format everything with Oxfmt                                   |
 | `pnpm format:check` | Check formatting without writing                               |
