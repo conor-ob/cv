@@ -38,5 +38,5 @@ peerDependencyRules:
     - vite
   allowedVersions:
     vite: "*"
-# No Volar -> TypeScript exception (recipes needs one): the only TypeScript here is the web catalog's 6, so vite-plus's
+# No Volar -> TypeScript exception: the only TypeScript here is the web catalog's 6, so vite-plus's
 # optional @volar/typescript peer resolves against it. Add the exception if a TypeScript 7 joins the workspace.

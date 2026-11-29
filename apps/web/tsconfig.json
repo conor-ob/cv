@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  // ADR-0001: Astro's own preset, not recipes' @total-typescript base.
+  // ADR-0001: Astro's own preset, rather than a generic base config.
   "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
     // astro/client declares Astro's virtual modules, like astro:content, so type-aware linting works
