@@ -4,4 +4,38 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+
+catalogMode: strict
+
+# A dependency update that leaves a package outside a peer's range fails the install.
 strictPeerDependencies: true
+
+catalog:
+  "@astrojs/compiler-rs": 0.5.3
+  "@iconify/json": ^2.2.560
+  "@iconify/tailwind4": ^1.2.3
+  "@tailwindcss/vite": ^4.3.5
+  astro: ^7.4.13
+  railway: ^3.17.0
+  sharp: ^0.35.5
+  "@total-typescript/tsconfig": 1.0.4
+  sherif: 1.13.0
+  tailwindcss: ^4.3.5
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
+  vite-plus: 1.7.0
+catalogs:
+  # ADR-0001: `astro check` runs on Astro's language server, which needs TypeScript's JS API, and
+  # TypeScript 7 doesn't have one yet. The site stays on 6 until it does.
+  web:
+    "@astrojs/check": ^0.9.12
+    typescript: ^6.0.3
+# Strict-peers exceptions. vite-plus's core stands in for Vite: every `vite` resolves to the catalog's core
+# alias, and the peer rules accept it. Without the override a second Vite is installed.
+# .github/scripts/check-single-vite-plus-core.sh checks the alias and vite-plus agree.
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"

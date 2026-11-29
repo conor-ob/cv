@@ -30,6 +30,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Installs the pnpm pinned in devEngines.packageManager
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -43,14 +44,25 @@ jobs:
         id: install
         run: pnpm install --frozen-lockfile
 
-      # One step per task, and each runs even if an earlier one failed, so one
-      # run reports every failure. They still skip if install failed
+      # Fails when vite-plus and the vite alias resolve to different cores.
+      # Reads the lockfile only, so it runs even if install failed
+      - name: Single vite-plus core
+        if: ${{ !cancelled() }}
+        run: .github/scripts/check-single-vite-plus-core.sh
 
-      # Run the tool's own read-only bundle (format, lint rules, import
-      # order) directly, never a script: the lint script runs lint rules only
+      # One step per task, and each runs even if an earlier one failed, so one
+      # run reports every failure. They still skip if install failed.
+      #
+      # vp check is vite+'s read-only bundle (format, lint rules, and a
+      # typecheck of the TS files, as typeCheck is on). Called directly: the
+      # lint script runs lint rules only
       - name: Format and lint
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm biome ci .
+        run: pnpm vp check
+
+      - name: Sherif
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm sherif
 
       - name: Typecheck
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -59,6 +71,8 @@ jobs:
       - name: Build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
 
       - name: Test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

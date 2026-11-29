@@ -8,20 +8,20 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check && tsc --noEmit",
-    "test": "echo \"No tests yet\"",
+    "typecheck": "astro check",
     "astro": "astro"
   },
   "dependencies": {
-    "@iconify/json": "^2.2.560",
-    "@iconify/tailwind4": "^1.2.3",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
-    "sharp": "^0.35.5",
-    "tailwindcss": "^4.3.5"
+    "@iconify/json": "catalog:",
+    "@iconify/tailwind4": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "astro": "catalog:",
+    "sharp": "catalog:",
+    "tailwindcss": "catalog:"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "catalog:web",
+    "@total-typescript/tsconfig": "catalog:",
+    "typescript": "catalog:web"
   }
 }

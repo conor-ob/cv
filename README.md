@@ -13,25 +13,26 @@ apps/web/          the site: Astro source, content, public assets, Dockerfile an
 docs/              agent and domain docs
 ```
 
-The root holds only repo-wide config: the workspace manifest, lockfile, Biome, Renovate and agent instructions.
+The root holds only repo-wide config: the workspace manifest and its pnpm catalogs, lockfile, the [Vite+](https://viteplus.dev) toolchain config (`vite.config.ts`), Renovate and agent instructions. Why Vite+ is in [ADR-0001](docs/adr/0001-vite-plus-toolchain.md).
 
 ## Development
 
-Requires Node 26+ (see `.nvmrc`) and pnpm (version pinned via `packageManager`, run `corepack enable` once).
+Requires Node 26+ (see `.nvmrc`) and pnpm (version pinned via `devEngines.packageManager`: pnpm switches to it itself, or run `corepack enable` once).
 
-Run these from the repo root. Site scripts are delegated to `@cv/web` (`pnpm --filter @cv/web <script>`); lint and format run Biome across the whole repo.
+Run these from the repo root. Site scripts are delegated to `@cv/web` (`pnpm --filter @cv/web <script>`); the rest run Vite+ (`vp`) across the whole repo: Oxlint for lint, Oxfmt for format and Vitest for tests.
 
-| Command          | Action                                          |
-| :--------------- | :---------------------------------------------- |
-| `pnpm install`   | Install dependencies for the whole workspace    |
-| `pnpm dev`       | Start the dev server at `localhost:4321`        |
-| `pnpm build`     | Build the site to `apps/web/dist/`              |
-| `pnpm preview`   | Preview the production build locally            |
-| `pnpm lint`      | Lint and format check with Biome                |
-| `pnpm format`    | Apply Biome formatting and safe lint fixes      |
-| `pnpm typecheck` | Type-check with `astro check` and `tsc`         |
-| `pnpm test`      | Run the site's tests (none yet)                 |
-| `pnpm check`     | Run `lint` and `typecheck`                      |
+| Command             | Action                                                         |
+| :------------------ | :------------------------------------------------------------- |
+| `pnpm install`      | Install dependencies for the whole workspace                   |
+| `pnpm dev`          | Start the dev server at `localhost:4321`                       |
+| `pnpm build`        | Build the site to `apps/web/dist/`                             |
+| `pnpm preview`      | Preview the production build locally                           |
+| `pnpm vp check`     | Check formatting, lint and type-aware lint rules, as CI does   |
+| `pnpm lint`         | Lint with Oxlint and check the workspace manifests with sherif |
+| `pnpm format`       | Format everything with Oxfmt                                   |
+| `pnpm format:check` | Check formatting without writing                               |
+| `pnpm typecheck`    | Type-check every package (`astro check` for the site)          |
+| `pnpm test`         | Run the tests with Vitest (none yet, so it passes)             |
 
 ## Content
 

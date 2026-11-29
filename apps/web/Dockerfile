@@ -5,7 +5,8 @@ FROM node:26.13.0-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f
 
 WORKDIR /app
 
-# Use the pnpm version pinned in package.json#packageManager
+# Use the pnpm version pinned in package.json#devEngines.packageManager,
+# which corepack reads
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN npm install --global corepack@latest && corepack enable
 
