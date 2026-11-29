@@ -9,20 +9,23 @@ WORKDIR /app
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN npm install --global corepack@latest && corepack enable
 
-# Install dependencies first so they are cached between source changes
+# The build context is the repo root, so the workspace lockfile is visible.
+# Install from the workspace manifests first so the dependency layer is
+# cached between source changes
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json apps/web/
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-RUN pnpm run build
+RUN pnpm --filter @cv/web build
 
 
 # Serve the static output with Caddy
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY apps/web/Caddyfile /etc/caddy/Caddyfile
 RUN caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 
-COPY --from=build /app/dist /srv
+COPY --from=build /app/apps/web/dist /srv
 
 CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
