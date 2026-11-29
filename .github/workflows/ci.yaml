@@ -80,10 +80,10 @@ jobs:
 
   # The deploy builds these Dockerfiles, so build them here first. Otherwise
   # an auto-merged base image update could break a build and only show up as
-  # a failed deploy on main. The docker job finds every apps/<app>/Dockerfile,
+  # a failed deploy on main. The docker-plan job finds every apps/<app>/Dockerfile,
   # so a new app gets built without editing this file
-  docker:
-    name: 🐳 Docker
+  docker-plan:
+    name: 🐳 Docker plan
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -102,16 +102,16 @@ jobs:
   # One build per app found above. Built from the repo root, like Railway
   # does, so it can see the workspace lockfile. Built, never pushed, with no
   # cache. Skipped if no app has a Dockerfile, as an empty matrix is an error
-  docker-build:
-    name: 🐳 Docker build (${{ matrix.app }})
-    needs: docker
-    if: ${{ needs.docker.outputs.apps != '[]' }}
+  docker:
+    name: 🐳 Docker (${{ matrix.app }})
+    needs: docker-plan
+    if: ${{ needs.docker-plan.outputs.apps != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        app: ${{ fromJSON(needs.docker.outputs.apps) }}
+        app: ${{ fromJSON(needs.docker-plan.outputs.apps) }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,8 +130,8 @@ jobs:
     name: 🚦 Gate
     needs:
       - node
+      - docker-plan
       - docker
-      - docker-build
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
