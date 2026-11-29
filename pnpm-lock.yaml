@@ -176,7 +176,7 @@ importers:
   .:
     dependencies:
       '@iconify/json':
-        specifier: ^2.2.559
+        specifier: ^2.2.560
         version: 2.2.562
       '@iconify/tailwind4':
         specifier: ^1.2.3
