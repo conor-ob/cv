@@ -10,6 +10,9 @@ importers:
         specifier: 12.22.0
         version: 12.22.0
 
+  apps/web:
+    configDependencies: {}
+
 packages:
 
   '@pnpm/exe.android-arm64@12.22.0':
@@ -174,6 +177,15 @@ settings:
 importers:
 
   .:
+    devDependencies:
+      '@biomejs/biome':
+        specifier: ^2.6.8
+        version: 2.6.8
+      railway:
+        specifier: ^3.17.0
+        version: 3.17.0
+
+  apps/web:
     dependencies:
       '@iconify/json':
         specifier: ^2.2.560
@@ -197,12 +209,6 @@ importers:
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.9.9)(typescript@6.0.3)
-      '@biomejs/biome':
-        specifier: ^2.6.8
-        version: 2.6.8
-      railway:
-        specifier: ^3.17.0
-        version: 3.17.0
       typescript:
         specifier: ^6.0.3
         version: 6.0.3

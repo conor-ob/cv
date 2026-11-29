@@ -1,33 +1,47 @@
-# build output
-dist/
+# Docker builds run from the repo root (docker build --file apps/web/Dockerfile .)
+# so the image can see the workspace lockfile. Keep the context to what the
+# build needs: workspace manifests, lockfile and the site's source
 
-# generated types
-.astro/
+# Dependencies (reinstalled in the image)
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
 
-# dependencies
-node_modules/
+# Build output and generated types
+dist
+**/dist
+.astro
+**/.astro
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# Git and IDE. Keep .gitignore: Tailwind's source detection reads it, and
+# without it Tailwind scans generated files like .astro/ and emits stray CSS
+.git
+.github
+**/.DS_Store
+.idea
+**/.idea
+.vscode
+**/.vscode
 
-# environment variables
-.env
-.env.production
+# Env and secrets (never send to daemon)
+**/.env
+**/.env.*
+!**/.env.example
 
-# macOS-specific files
-.DS_Store
+# Logs and debug
+*.log
+**/*.log
 
-# jetbrains setting folder
-.idea/
+# Misc
+*.tsbuildinfo
+.cache
+**/.cache
 
-# not needed in the image
-.git/
-.github/
-.railway/
-.vscode/
-Dockerfile
+# Not needed in the image
+.railway
 .dockerignore
-README.md
+**/Dockerfile
+**/*.md
+# ...except the CV content, which is Markdown the build reads
+!apps/web/src/content/**/*.md

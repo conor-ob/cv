@@ -66,7 +66,8 @@ jobs:
 
   # The deploy builds this Dockerfile, so build it here first. Otherwise an
   # auto-merged base image update could break the build and only show up as
-  # a failed deploy on main. Built, never pushed, with no cache
+  # a failed deploy on main. Built from the repo root, like Railway does, so
+  # it can see the workspace lockfile. Built, never pushed, with no cache
   docker:
     name: 🐳 Docker (${{ matrix.image }})
     runs-on: ubuntu-latest
@@ -76,7 +77,7 @@ jobs:
       matrix:
         include:
           - image: site
-            dockerfile: Dockerfile
+            dockerfile: apps/web/Dockerfile
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
