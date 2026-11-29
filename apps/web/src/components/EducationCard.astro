@@ -13,21 +13,13 @@ const { data: school } = await getEntry(education.data.school);
 <div class="rounded-2xl border border-border bg-primary-foreground p-4">
   <div class="flex flex-col gap-4">
     <div class="flex flex-row items-center gap-4">
-      <Image
-        class="size-20 touch-manipulation rounded-xl"
-        src={school.logo}
-        alt={school.name}
-      />
+      <Image class="size-20 touch-manipulation rounded-xl" src={school.logo} alt={school.name} />
       <div class="flex flex-col gap-0.5">
         <p class="text-base font-semibold">{education.data.degree}</p>
         <p class="text-base text-primary/90">{school.name}</p>
-        <p class="text-sm text-muted-foreground">
-          {education.data.displayDate}
-        </p>
+        <p class="text-sm text-muted-foreground">{education.data.displayDate}</p>
       </div>
     </div>
-    <p class="text-pretty text-sm text-muted-foreground">
-      {education.body}
-    </p>
+    <p class="text-sm text-pretty text-muted-foreground">{education.body}</p>
   </div>
 </div>

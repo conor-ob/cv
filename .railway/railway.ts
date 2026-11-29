@@ -1,10 +1,4 @@
-import {
-  type BuildConfig,
-  defineRailway,
-  github,
-  project,
-  service,
-} from "railway/iac";
+import { type BuildConfig, defineRailway, github, project, service } from "railway/iac";
 
 function dockerBuildConfig({
   dockerfilePath,

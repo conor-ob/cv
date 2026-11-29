@@ -2,10 +2,8 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const yaml = (dir: string) =>
-  glob({ pattern: "*.yaml", base: `./src/content/${dir}` });
-const markdown = (dir: string) =>
-  glob({ pattern: "*.md", base: `./src/content/${dir}` });
+const yaml = (dir: string) => glob({ pattern: "*.yaml", base: `./src/content/${dir}` });
+const markdown = (dir: string) => glob({ pattern: "*.md", base: `./src/content/${dir}` });
 
 export const collections = {
   apps: defineCollection({

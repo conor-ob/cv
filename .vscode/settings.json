@@ -1,12 +1,17 @@
 {
+  // Oxc formats and fixes on save, matching `vp check`. The per-language blocks stop a user-level
+  // formatter from taking over, and Oxfmt formats whole files only.
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "[astro]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "oxc.disableNestedConfig": true,
+  "oxc.fmt.disableNestedConfig": true,
+  "oxc.typeAware": true,
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSaveMode": "file",
   "editor.codeActionsOnSave": {
-    "source.fixAll.biome": "explicit",
-    "source.organizeImports.biome": "explicit"
-  },
-  "[astro]": {
-    "editor.defaultFormatter": "biomejs.biome"
+    "source.fixAll.oxc": "explicit"
   },
   "files.associations": {
     "*.css": "tailwindcss"

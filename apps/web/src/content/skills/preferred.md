@@ -1,15 +1,6 @@
 ---
 technologies:
-  [
-    "typescript",
-    "react",
-    "reactnative",
-    "trpc",
-    "astro",
-    "tailwind",
-    "docker",
-    "postgres",
-  ]
+  ["typescript", "react", "reactnative", "trpc", "astro", "tailwind", "docker", "postgres"]
 sort: 2
 ---
 
