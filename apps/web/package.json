@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "catalog:web",
-    "@total-typescript/tsconfig": "catalog:",
     "typescript": "catalog:web"
   }
 }

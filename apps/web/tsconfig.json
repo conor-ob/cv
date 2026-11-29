@@ -1,9 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "@total-typescript/tsconfig/bundler/dom/app",
+  // ADR-0001: Astro's own preset, not recipes' @total-typescript base.
+  "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
-    // Implied by the base config's `module: preserve`, but Astro's language server needs it spelled out.
-    "moduleResolution": "bundler",
     // astro/client declares Astro's virtual modules, like astro:content, so type-aware linting works
     // before `astro check` has written the collection types into .astro/.
     "types": ["astro/client"],
@@ -13,8 +12,5 @@
       "@scripts/*": ["./src/scripts/*"],
       "@styles/*": ["./src/styles/*"]
     }
-  },
-  // `astro check` writes the content collection types into .astro/.
-  "include": [".astro/types.d.ts", "astro.config.ts", "src/**/*"],
-  "exclude": ["dist"]
+  }
 }

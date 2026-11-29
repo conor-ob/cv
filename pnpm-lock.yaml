@@ -188,9 +188,6 @@ catalogs:
     '@tailwindcss/vite':
       specifier: ^4.3.5
       version: 4.3.5
-    '@total-typescript/tsconfig':
-      specifier: 1.0.4
-      version: 1.0.4
     astro:
       specifier: ^7.4.13
       version: 7.4.13
@@ -261,9 +258,6 @@ importers:
       '@astrojs/check':
         specifier: catalog:web
         version: 0.9.12(prettier@3.9.9)(typescript@6.0.3)
-      '@total-typescript/tsconfig':
-        specifier: 'catalog:'
-        version: 1.0.4
       typescript:
         specifier: catalog:web
         version: 6.0.3
@@ -1367,9 +1361,6 @@ packages:
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
-
-  '@total-typescript/tsconfig@1.0.4':
-    resolution: {integrity: sha512-fO4ctMPGz1kOFOQ4RCPBRBfMy3gDn+pegUfrGyUFRMv/Rd0ZM3/SHH3hFCYG4u6bPLG8OlmOGcBLDexvyr3A5w==}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs2':
     resolution: {integrity: sha512-VMsXBPFD0SO5p7XrXhLutPmnpHc4kMIt7uztBJoHr/5Jd6qC8eH/TomobdPGugw27U3uiW2wJDqYjqYq5fxoCA==}
@@ -3749,8 +3740,6 @@ snapshots:
   '@testing-library/user-event@14.6.13(@testing-library/dom@10.4.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
-
-  '@total-typescript/tsconfig@1.0.4': {}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs2':
     optional: true
