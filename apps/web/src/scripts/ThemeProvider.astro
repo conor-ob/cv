@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <script is:inline>
@@ -13,9 +12,7 @@
 
   function setTheme(newTheme) {
     if (newTheme !== "light" && newTheme !== "dark") {
-      return console.log(
-        `Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
-      );
+      return console.log(`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`);
     }
 
     localStorage.setItem("theme", newTheme);
@@ -44,7 +41,5 @@
   });
 
   // Listen for prefers-color-scheme change
-  lightModePref.addEventListener("change", (e) =>
-    setTheme(e.matches ? "light" : "dark"),
-  );
+  lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
 </script>

@@ -1,8 +1,8 @@
 {
   "name": "cv",
-  "type": "module",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "pnpm --filter @cv/web dev",
     "start": "pnpm --filter @cv/web start",

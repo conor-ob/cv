@@ -18,7 +18,7 @@ const projectsCollection = await getCollection("projects");
 const skillsCollection = await getCollection("skills");
 ---
 
-<main class="flex grow flex-col gap-16 px-4 pb-24 pt-8 lg:px-0">
+<main class="flex grow flex-col gap-16 px-4 pt-8 pb-24 lg:px-0">
   <div class="w-full">
     <div class="flex w-full flex-col justify-between gap-4 lg:flex-row">
       <p class="text-lg font-semibold">Contact</p>
@@ -38,36 +38,36 @@ const skillsCollection = await getCollection("skills");
   </div>
 
   <Section title="Experience">
-    {
-      experienceCollection
-        .sort((a, b) => a.data.sort - b.data.sort)
-        .map((experience) => <ExperienceCard experience={experience} />)
-    }
+    {experienceCollection
+      .sort((a, b) => a.data.sort - b.data.sort)
+      .map((experience) => (
+        <ExperienceCard experience={experience} />
+      ))}
   </Section>
 
   <Section title="Education">
-    {
-      educationCollection
-        .sort((a, b) => a.data.sort - b.data.sort)
-        .map((education) => <EducationCard education={education} />)
-    }
+    {educationCollection
+      .sort((a, b) => a.data.sort - b.data.sort)
+      .map((education) => (
+        <EducationCard education={education} />
+      ))}
   </Section>
 
   <Section title="Projects">
-    {
-      projectsCollection
-        .sort((a, b) => a.data.sort - b.data.sort)
-        .map((project) => <ProjectCard project={project} />)
-    }
+    {projectsCollection
+      .sort((a, b) => a.data.sort - b.data.sort)
+      .map((project) => (
+        <ProjectCard project={project} />
+      ))}
   </Section>
 
   <Section title="Skills">
     <div class="flex flex-col gap-8">
-      {
-        skillsCollection
-          .sort((a, b) => a.data.sort - b.data.sort)
-          .map((skill) => <SkillsSection skill={skill} />)
-      }
+      {skillsCollection
+        .sort((a, b) => a.data.sort - b.data.sort)
+        .map((skill) => (
+          <SkillsSection skill={skill} />
+        ))}
     </div>
   </Section>
 </main>
