@@ -90,7 +90,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: site
+          - image: web
             dockerfile: apps/web/Dockerfile
     steps:
       - name: Checkout
