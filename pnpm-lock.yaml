@@ -202,8 +202,8 @@ catalogs:
       specifier: ^7.4.13
       version: 7.4.13
     railway:
-      specifier: ^3.17.0
-      version: 3.17.0
+      specifier: ^3.18.0
+      version: 3.20.3
     sharp:
       specifier: ^0.35.5
       version: 0.35.5
@@ -236,7 +236,7 @@ importers:
         version: 0.5.3
       railway:
         specifier: 'catalog:'
-        version: 3.17.0
+        version: 3.20.3
       sherif:
         specifier: 'catalog:'
         version: 1.13.0
@@ -2333,8 +2333,8 @@ packages:
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
 
-  railway@3.17.0:
-    resolution: {integrity: sha512-bVyzBcLUJfKuSvYT+8MFg0p2AUzylSdjJoCWpx2uk05p6DoAnhrq0Xm4VIoJ+gZ7BGI8YddYlEpp4rgsZIr8Ww==}
+  railway@3.20.3:
+    resolution: {integrity: sha512-60vn4PjzEtxQnxem1PElXttsvyT+kypTAcgHtxkOAuVMn5F2+75uCXQCZDXuqdeFawOBnhynYOgzX5EoUHj+uw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -4630,7 +4630,7 @@ snapshots:
 
   radix3@1.1.2: {}
 
-  railway@3.17.0:
+  railway@3.20.3:
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.14.2)
       graphql: 16.14.2
