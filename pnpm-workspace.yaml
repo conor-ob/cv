@@ -12,12 +12,12 @@ strictPeerDependencies: true
 
 catalog:
   "@astrojs/compiler-rs": 0.5.3
-  "@iconify/json": ^2.2.562
+  "@iconify/json": ^2.2.563
   "@iconify/tailwind4": ^1.2.3
   "@tailwindcss/vite": ^4.3.5
   astro: ^7.4.13
   railway: ^3.19.1
-  sharp: ^0.35.5
+  sharp: ^0.35.6
   sherif: 1.13.0
   tailwindcss: ^4.3.5
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
