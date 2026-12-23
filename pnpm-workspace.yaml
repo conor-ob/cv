@@ -11,12 +11,12 @@ catalogMode: strict
 strictPeerDependencies: true
 
 catalog:
-  "@astrojs/compiler-rs": 0.5.3
-  "@iconify/json": ^2.2.566
+  "@astrojs/compiler-rs": 0.6.0
+  "@iconify/json": ^2.2.570
   "@iconify/tailwind4": ^1.2.3
   "@tailwindcss/vite": ^4.3.5
-  astro: ^7.4.14
-  railway: ^3.20.3
+  astro: ^7.5.2
+  railway: ^3.23.1
   sharp: ^0.35.6
   sherif: 1.13.0
   tailwindcss: ^4.3.5
