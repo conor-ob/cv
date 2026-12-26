@@ -187,8 +187,8 @@ catalogs:
       specifier: 0.6.0
       version: 0.6.0
     '@iconify/json':
-      specifier: ^2.2.570
-      version: 2.2.570
+      specifier: ^2.2.571
+      version: 2.2.573
     '@iconify/tailwind4':
       specifier: ^1.2.3
       version: 1.2.3
@@ -245,7 +245,7 @@ importers:
     dependencies:
       '@iconify/json':
         specifier: 'catalog:'
-        version: 2.2.570
+        version: 2.2.573
       '@iconify/tailwind4':
         specifier: 'catalog:'
         version: 1.2.3(tailwindcss@4.3.5)
@@ -547,8 +547,8 @@ packages:
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@iconify/json@2.2.570':
-    resolution: {integrity: sha512-ijmwcKanhk35BpL9XEzj6bCQLqY6+fdNak+7A32PqXXJMc91iNNqjDSUvu0s0Mq4HiqPPXbTLpZ08Dc3VG0vKw==}
+  '@iconify/json@2.2.573':
+    resolution: {integrity: sha512-ELbvau0je7bIlPFLFju0khtt4QE37cukgLsDD47khZ4vui+o/xE83Lmly7GzGvilew1quPfyr+j9+spkM5JRSw==}
 
   '@iconify/tailwind4@1.2.3':
     resolution: {integrity: sha512-z8SKiMHRASJKF/IY//87MF88lcB7ulxh8vlhQXXLWsBkNtOh6ese9R41MyGpQeqXdRvQVt+/fX2glQtHFjQ+MA==}
@@ -3190,7 +3190,7 @@ snapshots:
     dependencies:
       graphql: 16.15.0
 
-  '@iconify/json@2.2.570':
+  '@iconify/json@2.2.573':
     dependencies:
       '@iconify/types': 2.0.0
       pathe: 2.0.3
