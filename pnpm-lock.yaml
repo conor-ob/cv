@@ -187,7 +187,7 @@ catalogs:
       specifier: 0.6.0
       version: 0.6.0
     '@iconify/json':
-      specifier: ^2.2.572
+      specifier: ^2.2.573
       version: 2.2.573
     '@iconify/tailwind4':
       specifier: ^1.2.3
